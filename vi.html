@@ -103,6 +103,8 @@ button{font:inherit;color:inherit}
 .proj p{margin:0;font-size:16px}
 .proj .need{color:var(--mut);font-size:15px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.proj .go{font:700 16px var(--disp);color:var(--pink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.proj .go:hover{text-decoration:underline}
 .tags span{font:600 12px var(--disp);border:1px solid var(--gold2);color:var(--gold);padding:1px 8px;border-radius:10px}
 /* gpio sim */
 .sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -378,7 +380,7 @@ function fxTick(){fctx.clearRect(0,0,fx.width,fx.height);bits=bits.filter((b)=>b
 
 /* ---------- XP + achievements ---------- */
 const LEVELS=[[0,"Gà mờ"],[100,"Thợ vọc"],[250,"Nhà chế tạo"],[450,"Hacker"],[700,"Bậc thầy Pi"]];
-const BADGES={explorer:"Nhà thám hiểm: tìm thấy mọi bộ phận",historian:"Sử gia: đọc hết dòng thời gian",coder:"Lập trình viên: chạy mọi chương trình",fast:"Tay nhanh: phản xạ dưới 300 ms",terminal:"Cao thủ terminal: 10 lệnh",builder:"Sẵn sàng khởi động: xong mọi bước cài đặt",picked:"Đã tìm được dự án đầu tiên",slayer:"Diệt bọ: hạ boss",snake:"Thuần rắn: đạt 8 điểm Rắn săn mồi",cheat:"Mã cheat: đã tìm ra bí mật",master:"Bậc thầy Pi"};
+const BADGES={explorer:"Nhà thám hiểm: tìm thấy mọi bộ phận",historian:"Sử gia: đọc hết dòng thời gian",coder:"Lập trình viên: chạy mọi chương trình",fast:"Tay nhanh: phản xạ dưới 300 ms",terminal:"Cao thủ terminal: 10 lệnh",builder:"Sẵn sàng khởi động: xong mọi bước cài đặt",picked:"Đã tìm được dự án đầu tiên",slayer:"Diệt bọ: hạ boss",snake:"Thuần rắn: đạt 8 điểm Rắn săn mồi",console:"Thợ lắp console: đã lắp máy chơi game TV",cheat:"Mã cheat: đã tìm ra bí mật",master:"Bậc thầy Pi"};
 const S=store.get("state",{xp:0,got:{},badges:{}});
 const save=()=>store.set("state",S);
 function toast(t,sub){const d=document.createElement("div");d.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"");const box=$("#toast");box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),2200)}
@@ -467,7 +469,7 @@ $("#model-list").innerHTML=MODELS.map((m)=>`<div class="model">${m.svg}<h3>${esc
 
 /* ---------- Projects ---------- */
 const PROJ=[
- {t:"Máy chơi game retro",tags:["Game"],lvl:2,time:"Một buổi chiều",d:"Biến Pi thành máy chơi game cổ điển với tay cầm USB hoặc Bluetooth, dùng Batocera hoặc RetroPie.",need:"Pi, tay cầm, TV. Chơi game homebrew miễn phí và game bạn có bản quyền."},
+ {t:"Máy chơi game và xem phim trên TV",tags:["Game"],lvl:2,time:"Một buổi chiều",d:"Cắm Pi vào TV để chơi game retro bằng tay cầm thật, xem phim bằng Kodi, và stream game PC lên màn hình lớn.",need:"Pi, tay cầm, TV. Chơi game homebrew miễn phí và game bạn có bản quyền.",link:"console-vi.html"},
  {t:"Server Minecraft cho hội bạn",tags:["Game","Mạng"],lvl:3,time:"Một cuối tuần",d:"Chạy server Java Edition 24/7 để bạn bè vào chơi mà không cần bật máy chơi game của bạn.",need:"Pi 5 từ 4 GB, cáp mạng, và bố mẹ đồng ý nếu phải chỉnh router."},
  {t:"Tự làm game bằng Pygame",tags:["Game","Python"],lvl:2,time:"Làm dần dần",d:"Viết game đi cảnh hoặc bắn súng bằng Python, rồi nối nút arcade thật làm phím điều khiển.",need:"Pi, bàn phím, nút arcade (tuỳ chọn)."},
  {t:"Máy chơi game cầm tay",tags:["Game","Phần cứng"],lvl:4,time:"Vài cuối tuần",d:"Tự làm máy chơi game bỏ túi: Pi Zero 2 W, màn hình nhỏ, nút bấm, pin và vỏ in 3D.",need:"Zero 2 W, bộ màn hình, mỏ hàn."},
@@ -482,7 +484,7 @@ const PROJ=[
 ];
 const TAGS=["Tất cả","Game","Python","Phần cứng","Mạng","AI"];let filt="Tất cả";
 function renderProj(){$("#filters").innerHTML=TAGS.map((t)=>`<button class="chip" aria-pressed="${t===filt}" data-t="${t}">${t}</button>`).join("");
- $("#proj-list").innerHTML=PROJ.filter((p)=>filt==="Tất cả"||p.tags.includes(filt)).map((p)=>`<article class="proj"><div class="row"><span class="stars" aria-label="Độ khó ${p.lvl}/4">${"★".repeat(p.lvl)}${"☆".repeat(4-p.lvl)}</span><span>${esc(p.time)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="need">Cần có: ${esc(p.need)}</p><div class="tags">${p.tags.map((t)=>`<span>${t}</span>`).join("")}</div></article>`).join("")}
+ $("#proj-list").innerHTML=PROJ.filter((p)=>filt==="Tất cả"||p.tags.includes(filt)).map((p)=>`<article class="proj"><div class="row"><span class="stars" aria-label="Độ khó ${p.lvl}/4">${"★".repeat(p.lvl)}${"☆".repeat(4-p.lvl)}</span><span>${esc(p.time)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="need">Cần có: ${esc(p.need)}</p>${p.link?`<a class="go" href="${p.link}">Hướng dẫn lắp đầy đủ →</a>`:""}<div class="tags">${p.tags.map((t)=>`<span>${t}</span>`).join("")}</div></article>`).join("")}
 $("#filters").addEventListener("click",(e)=>{const b=e.target.closest("[data-t]");if(!b)return;filt=b.dataset.t;renderProj();xp("filter-"+filt,5,"Xem dự án")});
 renderProj();
 
@@ -635,7 +637,7 @@ const PQ=[
 ];
 let pa=[];
 function pick(){const [v,w,f]=pa;const m={
- g:f==="friends"?"Server Minecraft cho hội bạn":w==="wire"?"Máy chơi game cầm tay":"Máy chơi game retro",
+ g:f==="friends"?"Server Minecraft cho hội bạn":w==="wire"?"Máy chơi game cầm tay":"Retro game console",
  h:w==="wire"?"Xe robot":"Đèn RGB thông minh cho phòng",
  p:f==="friends"?"Bot Discord":"Tự làm game bằng Pygame",
  n:f==="friends"?"Server Minecraft cho hội bạn":"Chặn quảng cáo cho cả mạng",

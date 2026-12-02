@@ -8,6 +8,7 @@ Open `index.html` (English) or `vi.html` (Tiếng Việt) in a browser. No insta
 - **History** – from the 2006 idea to 77 million sold
 - **Models** – Pi 5, Zero 2 W, Pico 2, Pi 500
 - **Projects** – 12 ideas, filterable by Gaming, Python, Hardware, Network, AI
+- **TV console guide** (`console.html`) – full build for a Batocera game-and-movie console: parts, 8 tick-off steps (XP), what runs, upgrades, fixes
 - **Python lab** – run gpiozero programs on a simulated breadboard (includes a reaction-time game)
 - **Arcade** – Snake on an 8×8 Sense HAT-style LED grid, with the real Python version beside it
 - **Terminal** – a pretend Pi shell to practise Linux commands
@@ -20,7 +21,7 @@ To host it: Settings → Pages → Deploy from a branch → `main` / root.
 
 ## Vietnamese version
 
-`vi.html` is generated from `index.html`. After editing the English page, run:
+`vi.html` and `console-vi.html` are generated from `index.html` and `console.html`. After editing an English page, run:
 
 ```
 python3 tools/build_vi.py

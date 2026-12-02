@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pi Quest · Build a TV console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Side quest page for Pi Quest: same PCB-green world, one project in depth */
+:root{color-scheme:dark;--g1:#0e4a2e;--g2:#0a3622;--g3:#072818;--gold:#e0b341;--gold2:#a77f1c;--pink:#ff3d7f;--ink:#f2f7f1;--mut:#b2cdbb;--chip:#16191a;--line:rgba(224,179,65,.35);--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--disp:"Chakra Petch","Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:72px}
+body{background:var(--g2);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--gold)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.band.a{background:var(--g1)}.band.b{background:var(--g2)}.band.c{background:var(--g3)}
+.wrap{max-width:1140px;margin:0 auto}
+h1,h2,h3{font-family:var(--disp);letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(38px,6.5vw,68px);line-height:1;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.05;margin-bottom:10px;text-wrap:balance}
+h3{font-size:20px;line-height:1.2;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--mut);font-size:19px;margin-bottom:22px}
+code{font-family:var(--mono);font-size:.9em;background:#0b0f0d;padding:2px 6px;border-radius:5px;color:#e8f3ea;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.hud{position:sticky;top:0;z-index:20;background:rgba(7,40,24,.96);border-bottom:2px solid var(--gold2)}
+.hud .wrap{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.hud a{font:600 15px var(--disp);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
+.hud .back{color:var(--ink)}
+.hud .xpn{font:600 14px var(--mono);color:var(--gold);margin-left:auto;white-space:nowrap}
+.hud .lang{color:var(--gold);border:1px solid var(--gold2);border-radius:6px;padding:0 10px;min-height:36px}
+.tag{font:700 13px var(--disp);color:var(--g3);background:var(--gold);display:inline-block;padding:2px 8px;border-radius:5px;margin-bottom:10px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:28px;align-items:center}
+.hero svg{width:100%;height:auto;display:block}
+.hero p{color:var(--mut);font-size:19px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.facts span{font:600 14px var(--disp);border:1px solid var(--gold2);color:var(--gold);padding:4px 10px;border-radius:14px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.mode{background:var(--g2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.mode .ico{font-size:34px;line-height:1;margin-bottom:8px}
+.mode p{margin:0;color:var(--mut);font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 14px var(--disp);color:var(--gold);text-transform:uppercase;letter-spacing:.04em}
+td:first-child{font-weight:700}
+.tbl{overflow-x:auto;background:var(--g1);border:1px solid var(--line);border-radius:14px}
+.ok{color:#47d184;font-weight:700}.meh{color:var(--gold);font-weight:700}.no{color:var(--pink);font-weight:700}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;background:var(--g2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;counter-increment:s}
+.steps input{width:26px;height:26px;accent-color:var(--gold);margin-top:3px;cursor:pointer}
+.steps h3::before{content:"Step " counter(s) ": ";color:var(--gold)}
+.steps p{margin:4px 0 0;color:var(--mut)}
+.steps li.done{border-color:var(--gold)}
+.progress{font:600 16px var(--disp);color:var(--gold);margin-top:14px}
+.ideas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.idea{background:var(--g1);border:1px solid var(--line);border-radius:16px;padding:18px}
+.idea p{margin:0;color:var(--mut);font-size:16px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:14px}
+.note{background:var(--chip);border:2px solid var(--gold2);border-radius:14px;padding:16px 18px;margin-top:20px}
+.note p{margin:0}
+footer{background:var(--g3);color:var(--mut);font-size:16px}
+footer ul{margin:0;padding-left:18px}
+.toast{position:fixed;right:16px;bottom:16px;z-index:40;display:grid;gap:8px;max-width:min(360px,calc(100vw - 32px))}
+.toast div{background:var(--chip);border:2px solid var(--gold);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:pop .3s ease-out}
+.toast div small{display:block;color:var(--mut);font-weight:400}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.scr{animation:flick 3s steps(1) infinite}
+@keyframes flick{0%{opacity:1}50%{opacity:.85}}
+@media(max-width:860px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hud"><div class="wrap">
+ <a class="back" href="index.html#projects">← Back to Pi Quest</a>
+ <span class="xpn" id="xp-n">0 XP</span>
+ <a href="console-vi.html" class="lang" lang="vi" hreflang="vi">Tiếng Việt</a>
+</div></header>
+
+<section class="band a hero"><div class="wrap grid">
+ <div>
+  <span class="tag">Side quest</span>
+  <h1>Build a TV console</h1>
+  <p>Turn a Raspberry Pi into a box that lives behind your TV: retro games with a real controller, movies and YouTube, and even your PC games streamed to the big screen.</p>
+  <div class="facts"><span>★★☆☆ difficulty</span><span>An afternoon</span><span>No soldering</span></div>
+ </div>
+ <svg viewBox="0 0 520 330" role="img" aria-label="Drawing: a TV showing a retro game, wired to a small Raspberry Pi box and a game controller">
+  <rect x="40" y="10" width="440" height="250" rx="14" fill="#16191a" stroke="#a77f1c" stroke-width="3"/>
+  <g class="scr"><rect x="58" y="26" width="404" height="218" rx="6" fill="#0b1a3a"/>
+   <rect x="58" y="200" width="404" height="44" fill="#1f7a46"/>
+   <rect x="58" y="196" width="404" height="6" fill="#47d184"/>
+   <rect x="150" y="150" width="40" height="40" fill="#e0b341" stroke="#a77f1c" stroke-width="3"/><text x="170" y="178" text-anchor="middle" font-family="JetBrains Mono" font-weight="700" font-size="22" fill="#5b3f05">?</text>
+   <rect x="300" y="110" width="80" height="20" fill="#c0603a"/><rect x="380" y="110" width="20" height="20" fill="#e0b341"/>
+   <rect x="96" y="166" width="22" height="30" fill="#ff3d7f"/><rect x="92" y="160" width="30" height="10" fill="#ff3d7f"/>
+   <circle cx="400" cy="60" r="18" fill="#f2f7f1" opacity=".9"/>
+   <text x="80" y="54" font-family="JetBrains Mono" font-weight="700" font-size="16" fill="#f2f7f1">1UP 004200</text></g>
+  <rect x="230" y="260" width="60" height="14" fill="#16191a"/><rect x="190" y="274" width="140" height="8" rx="4" fill="#16191a"/>
+  <path d="M290 230 C330 300 360 300 390 300" fill="none" stroke="#e0b341" stroke-width="4"/>
+  <rect x="385" y="282" width="100" height="40" rx="8" fill="#ff3d7f"/><rect x="395" y="292" width="40" height="20" rx="3" fill="#c42a5e"/>
+  <circle cx="465" cy="302" r="5" fill="#f2f7f1"/><text x="435" y="276" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="14" fill="#e0b341">Pi 5</text>
+  <path d="M140 296 C120 330 70 330 60 300 C50 270 90 262 110 272 L170 272 C190 262 230 270 220 300 C210 330 160 330 140 296Z" fill="#f2f7f1"/>
+  <rect x="78" y="284" width="8" height="22" fill="#16191a"/><rect x="71" y="291" width="22" height="8" fill="#16191a"/>
+  <circle cx="190" cy="286" r="6" fill="#ff3d7f"/><circle cx="204" cy="298" r="6" fill="#e0b341"/>
+  <path d="M130 270 C130 250 160 250 200 252" fill="none" stroke="#b2cdbb" stroke-width="2" stroke-dasharray="4 5"/>
+ </svg>
+</div></section>
+
+<section class="band b"><div class="wrap">
+ <h2>One box, three modes</h2>
+ <p class="lede">You'll install <b>Batocera</b>: a free system made just for this. Switch on, grab the controller, pick a game. No keyboard needed after setup.</p>
+ <div class="modes">
+  <div class="mode"><div class="ico" aria-hidden="true">🕹️</div><h3>Retro arcade</h3><p>NES, SNES, Mega Drive, Game Boy, PlayStation 1, arcade and more, with box art and save states.</p></div>
+  <div class="mode"><div class="ico" aria-hidden="true">🎬</div><h3>Media centre</h3><p>Kodi is built into Batocera. Play videos from a USB stick or your PC, or add the YouTube add-on.</p></div>
+  <div class="mode"><div class="ico" aria-hidden="true">🖥️</div><h3>PC streaming</h3><p>With Moonlight on the Pi and Sunshine on your gaming PC, your PC does the heavy lifting and the TV shows the game.</p></div>
+ </div>
+</div></section>
+
+<section class="band a"><div class="wrap">
+ <h2>Loot list</h2>
+ <p class="lede">Most of this is in a starter kit already.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Item</th><th>Why</th><th>Tip</th></tr></thead>
+  <tbody>
+   <tr><td>Raspberry Pi 5 (4 GB+)</td><td>The console itself</td><td>4 GB is plenty for games</td></tr>
+   <tr><td>Official 27 W USB-C power supply</td><td>Steady power for games and controllers</td><td>Phone chargers cause crashes</td></tr>
+   <tr><td>Case with a fan</td><td>Games run the chip hard</td><td>Official case or Active Cooler</td></tr>
+   <tr><td>microSD card, 64 GB+</td><td>Holds the system and games</td><td>Get an "A2" rated card</td></tr>
+   <tr><td>Micro-HDMI to HDMI cable</td><td>Pi to TV</td><td>The Pi has <b>micro</b> HDMI ports</td></tr>
+   <tr><td>Controller</td><td>You're playing on a sofa</td><td>Xbox, PlayStation or 8BitDo all work, USB or Bluetooth</td></tr>
+   <tr><td>Ethernet cable (optional)</td><td>Faster game copying and streaming</td><td>Wi-Fi works too</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band b"><div class="wrap">
+ <h2>Build it</h2>
+ <p class="lede">Tick each step as you go. Each one pays XP on the main Pi Quest page too.</p>
+ <ol class="steps" id="steps">
+  <li><input type="checkbox" id="c1" aria-labelledby="t1"><div><h3 id="t1">Case and cooling</h3><p>Fit the Pi into the case and plug the fan into the small <b>FAN</b> connector. Hold the board by its edges.</p></div></li>
+  <li><input type="checkbox" id="c2" aria-labelledby="t2"><div><h3 id="t2">Download Batocera</h3><p>On your PC, go to <a href="https://batocera.org/download">batocera.org/download</a> and get the <b>Raspberry Pi 5</b> image.</p></div></li>
+  <li><input type="checkbox" id="c3" aria-labelledby="t3"><div><h3 id="t3">Flash the card</h3><p>Open <a href="https://www.raspberrypi.com/software/">Raspberry Pi Imager</a>. Device: Pi 5. OS: <b>Use custom</b>, pick the Batocera file. Storage: your microSD. Write.</p></div></li>
+  <li><input type="checkbox" id="c4" aria-labelledby="t4"><div><h3 id="t4">Plug into the TV</h3><p>Card in, HDMI into the port <b>next to the power socket</b> (HDMI 0), controller in, power last. First boot takes a minute or two.</p></div></li>
+  <li><input type="checkbox" id="c5" aria-labelledby="t5"><div><h3 id="t5">Pair a Bluetooth controller</h3><p>Press <b>Start</b> for the main menu → Controller &amp; Bluetooth settings → Pair Bluetooth controllers. Put the controller in pairing mode first.</p></div></li>
+  <li><input type="checkbox" id="c6" aria-labelledby="t6"><div><h3 id="t6">Join the network</h3><p>Main menu → Network settings → turn on Wi-Fi and pick your network. Or just plug in Ethernet.</p></div></li>
+  <li><input type="checkbox" id="c7" aria-labelledby="t7"><div><h3 id="t7">Add games from your PC</h3><p>In Windows File Explorer, type <code>\\BATOCERA\share</code>. Drop games into <code>roms</code>, in the folder for each system (e.g. <code>roms\snes</code>). Then Main menu → Game settings → Update gamelists.</p></div></li>
+  <li><input type="checkbox" id="c8" aria-labelledby="t8"><div><h3 id="t8">Movie night</h3><p>Main menu → Kodi media center. Your TV remote may work too, thanks to HDMI-CEC. Quit Kodi to get back to the games.</p></div></li>
+ </ol>
+ <p class="progress" id="prog">0 of 8 steps done</p>
+ <div class="note"><p><b>Where do games come from?</b> Use free homebrew games (<a href="https://itch.io/games/tag-homebrew">itch.io</a> has lots), games you write yourself, and copies of games you actually own. Downloading other people's games is piracy.</p></div>
+</div></section>
+
+<section class="band a"><div class="wrap">
+ <h2>What can a Pi 5 run?</h2>
+ <div class="tbl"><table>
+  <thead><tr><th>System</th><th>How well</th></tr></thead>
+  <tbody>
+   <tr><td>NES, SNES, Mega Drive, Game Boy, GBA</td><td class="ok">Perfect</td></tr>
+   <tr><td>PlayStation 1, arcade (MAME)</td><td class="ok">Great</td></tr>
+   <tr><td>N64, Dreamcast, PSP</td><td class="meh">Good, some games stutter</td></tr>
+   <tr><td>GameCube, PS2, Switch</td><td class="no">Too heavy. Stream from your PC instead</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<section class="band b"><div class="wrap">
+ <h2>Level it up</h2>
+ <p class="lede">Once it works, make it yours.</p>
+ <div class="ideas">
+  <div class="idea"><span class="stars">★★☆☆</span><h3>Stream your PC games</h3><p>Install <a href="https://app.lizardbyte.dev/Sunshine/">Sunshine</a> on your PC and Moonlight on a second card with Raspberry Pi OS. Play your PC library from the sofa.</p></div>
+  <div class="idea"><span class="stars">★★★☆</span><h3>Arcade stick</h3><p>Wire real arcade buttons and a joystick to a USB encoder board. Batocera sees it as a controller. Great for fighting games.</p></div>
+  <div class="idea"><span class="stars">★★☆☆</span><h3>Your own game on the menu</h3><p>Write a Pygame game, then add it to the <code>roms/ports</code> folder so it shows up next to the classics.</p></div>
+  <div class="idea"><span class="stars">★★☆☆</span><h3>Retro achievements</h3><p>Sign up at <a href="https://retroachievements.org">RetroAchievements</a> and link it in Batocera. Classic games get Xbox-style trophies.</p></div>
+  <div class="idea"><span class="stars">★★★☆</span><h3>Glow-up case</h3><p>3D-print a mini console case, or add an LED strip that lights up when you play.</p></div>
+  <div class="idea"><span class="stars">★☆☆☆</span><h3>Four-player party</h3><p>Pair four controllers and run a tournament of Bomberman-style homebrew games.</p></div>
+ </div>
+</div></section>
+
+<section class="band c"><div class="wrap">
+ <h2>Stuck?</h2>
+ <div class="tbl"><table>
+  <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+  <tbody>
+   <tr><td>Black screen</td><td>Use HDMI 0 (next to power) and pick the right TV input.</td></tr>
+   <tr><td>Lightning bolt icon or random reboots</td><td>Power supply is too weak. Use the official 27 W one.</td></tr>
+   <tr><td>Controller not found</td><td>Hold its pairing button until the light flashes fast, then pair again.</td></tr>
+   <tr><td>Games don't show up</td><td>Check the system folder name, then Update gamelists.</td></tr>
+   <tr><td><code>\\BATOCERA</code> not found</td><td>Use the Pi's IP address instead (Main menu → Network settings).</td></tr>
+  </tbody>
+ </table></div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+ <h3 style="color:var(--ink)">More help</h3>
+ <ul>
+  <li><a href="https://wiki.batocera.org">Batocera wiki</a>: every menu and system explained</li>
+  <li><a href="https://wiki.batocera.org/add_games_bios">Adding games</a> and which folder each system uses</li>
+  <li><a href="index.html#projects">More Pi Quest projects</a></li>
+ </ul>
+</div></footer>
+
+<div class="toast" id="toast" aria-live="polite"></div>
+<script>
+{
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("piq."+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("piq."+k,JSON.stringify(v))}catch{}}};
+const S=store.get("state",{xp:0,got:{},badges:{}});S.got=S.got||{};S.badges=S.badges||{};
+const save=()=>store.set("state",S);
+const hud=()=>{$("#xp-n").textContent=S.xp+" XP"};
+function toast(t,sub){const d=document.createElement("div");d.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"");const box=$("#toast");box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),2200)}
+const done=store.get("console",{});
+const boxes=[...document.querySelectorAll("#steps input")];
+function update(){const n=boxes.filter((b)=>b.checked).length;$("#prog").textContent=`${n} of ${boxes.length} steps done`;boxes.forEach((b)=>b.closest("li").classList.toggle("done",b.checked))}
+boxes.forEach((b)=>{b.checked=!!done[b.id];b.addEventListener("change",()=>{done[b.id]=b.checked;store.set("console",done);
+ if(b.checked&&!S.got["console-"+b.id]){S.got["console-"+b.id]=1;S.xp+=15;save();toast("+15 XP","Console build")}
+ if(boxes.every((x)=>x.checked)&&!S.badges.console){S.badges.console=1;save();toast("Achievement unlocked","Console builder: built a TV console")}
+ update();hud()})});
+update();hud();
+}
+</script>
+</body>
+</html>

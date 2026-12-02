@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build vi.html (Vietnamese) from index.html (English).
+"""Build vi.html and console-vi.html (Vietnamese) from index.html and console.html (English).
 
 Edit index.html, then run:  python3 tools/build_vi.py
 Every English string below must still exist in index.html; the script stops and names any that
@@ -179,10 +179,12 @@ PAIRS = [
 ('"Browsing projects"', '"Xem dự án"'),
 ('aria-label="Difficulty ${p.lvl} of 4"', 'aria-label="Độ khó ${p.lvl}/4"'),
 ('You need: ${', 'Cần có: ${'),
-('"Retro game console"', '"Máy chơi game retro"'),
+('"TV game and movie console"', '"Máy chơi game và xem phim trên TV"'),
+('Full build guide →', 'Hướng dẫn lắp đầy đủ →'),
 ('"An afternoon"', '"Một buổi chiều"'),
-('Turn the Pi into a console that plays classic games with a USB or Bluetooth controller, using Batocera or RetroPie.',
- 'Biến Pi thành máy chơi game cổ điển với tay cầm USB hoặc Bluetooth, dùng Batocera hoặc RetroPie.'),
+('Plug the Pi into your TV for retro games with a real controller, movies with Kodi, and PC games streamed to the big screen.',
+ 'Cắm Pi vào TV để chơi game retro bằng tay cầm thật, xem phim bằng Kodi, và stream game PC lên màn hình lớn.'),
+('"console.html"', '"console-vi.html"'),
 ('Pi, controller, TV. Play free homebrew and games you own.', 'Pi, tay cầm, TV. Chơi game homebrew miễn phí và game bạn có bản quyền.'),
 ('"Minecraft server for your friends"', '"Server Minecraft cho hội bạn"'),
 ('"A weekend"', '"Một cuối tuần"'),
@@ -420,6 +422,7 @@ PAIRS = [
 ('<span class="c"># the joystick</span>', '<span class="c"># cần điều khiển</span>'),
 ('"Played Snake"', '"Đã chơi Rắn săn mồi"'),
 ('"Snake charmer: score 8 in Snake"', '"Thuần rắn: đạt 8 điểm Rắn săn mồi"'),
+('"Console builder: built a TV console"', '"Thợ lắp console: đã lắp máy chơi game TV"'),
 ('"Cheat code: found the secret"', '"Mã cheat: đã tìm ra bí mật"'),
 ('"Cheat activated: retro mode"', '"Kích hoạt cheat: chế độ retro"'),
 ('"Enter the code again to switch it off"', '"Nhập lại mã để tắt"'),
@@ -427,6 +430,133 @@ PAIRS = [
 ("Every gamer knows this one: ↑ ↑ ↓ ↓ ← → ← → B A. No keyboard? Tap the 'Pi 5' on the board five times.",
  "Game thủ nào cũng biết mã này: ↑ ↑ ↓ ↓ ← → ← → B A. Không có bàn phím? Chạm vào chữ 'Pi 5' trên bo mạch năm lần."),
 ]
+
+
+CONSOLE_PAIRS = [
+('<html lang="en">', '<html lang="vi">'),
+('Atkinson+Hyperlegible:wght@400;700', 'Be+Vietnam+Pro:wght@400;700'),
+('"Atkinson Hyperlegible"', '"Be Vietnam Pro"'),
+('<a href="console-vi.html" class="lang" lang="vi" hreflang="vi">Tiếng Việt</a>', '<a href="console.html" class="lang" lang="en" hreflang="en">English</a>'),
+('href="index.html#projects"', 'href="vi.html#projects"'),
+('content:"Step " counter(s) ": "', 'content:"Bước " counter(s) ": "'),
+('<title>Pi Quest · Build a TV console</title>', '<title>Pi Quest · Lắp máy chơi game cho TV</title>'),
+('← Back to Pi Quest', '← Về Pi Quest'),
+('<span class="tag">Side quest</span>', '<span class="tag">Nhiệm vụ phụ</span>'),
+('<h1>Build a TV console</h1>', '<h1>Lắp máy chơi game cho TV</h1>'),
+('Turn a Raspberry Pi into a box that lives behind your TV: retro games with a real controller, movies and YouTube, and even your PC games streamed to the big screen.',
+ 'Biến Raspberry Pi thành chiếc hộp nằm sau TV: chơi game retro bằng tay cầm thật, xem phim và YouTube, thậm chí stream game PC lên màn hình lớn.'),
+('★★☆☆ difficulty', 'Độ khó ★★☆☆'),
+('<span>An afternoon</span>', '<span>Một buổi chiều</span>'),
+('No soldering', 'Không cần hàn'),
+('Drawing: a TV showing a retro game, wired to a small Raspberry Pi box and a game controller', 'Hình vẽ: TV đang chạy game retro, nối với hộp Raspberry Pi nhỏ và tay cầm'),
+('<h2>One box, three modes</h2>', '<h2>Một hộp, ba chế độ</h2>'),
+("You'll install <b>Batocera</b>: a free system made just for this. Switch on, grab the controller, pick a game. No keyboard needed after setup.",
+ 'Bạn sẽ cài <b>Batocera</b>: hệ điều hành miễn phí làm riêng cho việc này. Bật máy, cầm tay cầm, chọn game. Cài xong là không cần bàn phím nữa.'),
+('<h3>Retro arcade</h3>', '<h3>Game retro</h3>'),
+('NES, SNES, Mega Drive, Game Boy, PlayStation 1, arcade and more, with box art and save states.',
+ 'NES, SNES, Mega Drive, Game Boy, PlayStation 1, game thùng và nhiều nữa, có ảnh bìa và lưu trạng thái.'),
+('<h3>Media centre</h3>', '<h3>Trung tâm giải trí</h3>'),
+('Kodi is built into Batocera. Play videos from a USB stick or your PC, or add the YouTube add-on.',
+ 'Kodi có sẵn trong Batocera. Xem video từ USB hoặc máy tính, hoặc thêm add-on YouTube.'),
+('<h3>PC streaming</h3>', '<h3>Stream từ PC</h3>'),
+('With Moonlight on the Pi and Sunshine on your gaming PC, your PC does the heavy lifting and the TV shows the game.',
+ 'Moonlight trên Pi và Sunshine trên máy chơi game: PC lo phần nặng, TV hiện game.'),
+('<h2>Loot list</h2>', '<h2>Danh sách đồ nghề</h2>'),
+('Most of this is in a starter kit already.', 'Phần lớn đã có sẵn trong bộ kit khởi đầu.'),
+('<th>Item</th><th>Why</th><th>Tip</th>', '<th>Món đồ</th><th>Để làm gì</th><th>Mẹo</th>'),
+('<td>Raspberry Pi 5 (4 GB+)</td><td>The console itself</td><td>4 GB is plenty for games</td>',
+ '<td>Raspberry Pi 5 (4 GB trở lên)</td><td>Chính là máy chơi game</td><td>4 GB là đủ để chơi game</td>'),
+('<td>Official 27 W USB-C power supply</td><td>Steady power for games and controllers</td><td>Phone chargers cause crashes</td>',
+ '<td>Nguồn USB-C 27 W chính hãng</td><td>Điện ổn định cho game và tay cầm</td><td>Sạc điện thoại dễ gây treo máy</td>'),
+('<td>Case with a fan</td><td>Games run the chip hard</td><td>Official case or Active Cooler</td>',
+ '<td>Vỏ có quạt</td><td>Chơi game làm chip chạy nặng</td><td>Vỏ chính hãng hoặc Active Cooler</td>'),
+('<td>microSD card, 64 GB+</td><td>Holds the system and games</td><td>Get an "A2" rated card</td>',
+ '<td>Thẻ microSD, 64 GB trở lên</td><td>Chứa hệ điều hành và game</td><td>Chọn thẻ chuẩn "A2"</td>'),
+('<td>Micro-HDMI to HDMI cable</td><td>Pi to TV</td><td>The Pi has <b>micro</b> HDMI ports</td>',
+ '<td>Cáp Micro-HDMI sang HDMI</td><td>Nối Pi với TV</td><td>Pi dùng cổng HDMI <b>micro</b></td>'),
+("<td>Controller</td><td>You're playing on a sofa</td><td>Xbox, PlayStation or 8BitDo all work, USB or Bluetooth</td>",
+ '<td>Tay cầm</td><td>Vì bạn chơi trên sofa</td><td>Xbox, PlayStation hay 8BitDo đều được, USB hoặc Bluetooth</td>'),
+('<td>Ethernet cable (optional)</td><td>Faster game copying and streaming</td><td>Wi-Fi works too</td>',
+ '<td>Cáp mạng (tuỳ chọn)</td><td>Chép game và stream nhanh hơn</td><td>Wi-Fi cũng được</td>'),
+('<h2>Build it</h2>', '<h2>Bắt tay lắp</h2>'),
+('Tick each step as you go. Each one pays XP on the main Pi Quest page too.', 'Làm xong bước nào thì tích bước đó. Mỗi bước cũng cộng XP ở trang Pi Quest chính.'),
+('<h3 id="t1">Case and cooling</h3><p>Fit the Pi into the case and plug the fan into the small <b>FAN</b> connector. Hold the board by its edges.</p>',
+ '<h3 id="t1">Vỏ và tản nhiệt</h3><p>Lắp Pi vào vỏ và cắm quạt vào đầu nối nhỏ ghi <b>FAN</b>. Cầm bo mạch ở mép.</p>'),
+('<h3 id="t2">Download Batocera</h3><p>On your PC, go to', '<h3 id="t2">Tải Batocera</h3><p>Trên máy tính, vào'),
+('and get the <b>Raspberry Pi 5</b> image.', 'và tải bản dành cho <b>Raspberry Pi 5</b>.'),
+('<h3 id="t3">Flash the card</h3><p>Open', '<h3 id="t3">Ghi thẻ nhớ</h3><p>Mở'),
+('Device: Pi 5. OS: <b>Use custom</b>, pick the Batocera file. Storage: your microSD. Write.',
+ 'Device: Pi 5. OS: <b>Use custom</b>, chọn file Batocera. Storage: thẻ microSD. Bấm Write.'),
+('<h3 id="t4">Plug into the TV</h3><p>Card in, HDMI into the port <b>next to the power socket</b> (HDMI 0), controller in, power last. First boot takes a minute or two.</p>',
+ '<h3 id="t4">Cắm vào TV</h3><p>Lắp thẻ, cắm HDMI vào cổng <b>sát cổng nguồn</b> (HDMI 0), cắm tay cầm, cắm nguồn sau cùng. Lần khởi động đầu mất một hai phút.</p>'),
+('<h3 id="t5">Pair a Bluetooth controller</h3><p>Press <b>Start</b> for the main menu → Controller &amp; Bluetooth settings → Pair Bluetooth controllers. Put the controller in pairing mode first.</p>',
+ '<h3 id="t5">Ghép tay cầm Bluetooth</h3><p>Bấm <b>Start</b> mở menu chính → Controller &amp; Bluetooth settings → Pair Bluetooth controllers. Nhớ bật chế độ ghép đôi trên tay cầm trước.</p>'),
+('<h3 id="t6">Join the network</h3><p>Main menu → Network settings → turn on Wi-Fi and pick your network. Or just plug in Ethernet.</p>',
+ '<h3 id="t6">Kết nối mạng</h3><p>Menu chính → Network settings → bật Wi-Fi và chọn mạng. Hoặc cắm cáp mạng là xong.</p>'),
+('<h3 id="t7">Add games from your PC</h3><p>In Windows File Explorer, type', '<h3 id="t7">Chép game từ máy tính</h3><p>Trong File Explorer của Windows, gõ'),
+('. Drop games into <code>roms</code>, in the folder for each system (e.g. <code>roms\\snes</code>). Then Main menu → Game settings → Update gamelists.',
+ '. Thả game vào <code>roms</code>, đúng thư mục của từng hệ máy (vd. <code>roms\\snes</code>). Rồi vào Menu chính → Game settings → Update gamelists.'),
+('<h3 id="t8">Movie night</h3><p>Main menu → Kodi media center. Your TV remote may work too, thanks to HDMI-CEC. Quit Kodi to get back to the games.</p>',
+ '<h3 id="t8">Đêm xem phim</h3><p>Menu chính → Kodi media center. Remote TV có thể dùng được luôn nhờ HDMI-CEC. Thoát Kodi để quay lại chơi game.</p>'),
+('>0 of 8 steps done<', '>Xong 0/8 bước<'),
+('`${n} of ${boxes.length} steps done`', '`Xong ${n}/${boxes.length} bước`'),
+("<b>Where do games come from?</b> Use free homebrew games (", '<b>Lấy game ở đâu?</b> Dùng game homebrew miễn phí ('),
+("has lots), games you write yourself, and copies of games you actually own. Downloading other people's games is piracy.",
+ 'có rất nhiều), game bạn tự viết, và bản sao của game bạn thật sự sở hữu. Tải game của người khác là vi phạm bản quyền.'),
+('<h2>What can a Pi 5 run?</h2>', '<h2>Pi 5 chạy được gì?</h2>'),
+('<th>System</th><th>How well</th>', '<th>Hệ máy</th><th>Mức độ</th>'),
+('<td>PlayStation 1, arcade (MAME)</td>', '<td>PlayStation 1, game thùng (MAME)</td>'),
+('>Perfect<', '>Hoàn hảo<'),
+('>Great<', '>Rất tốt<'),
+('>Good, some games stutter<', '>Tốt, vài game hơi giật<'),
+('>Too heavy. Stream from your PC instead<', '>Quá nặng. Hãy stream từ PC<'),
+('<h2>Level it up</h2>', '<h2>Nâng cấp</h2>'),
+('Once it works, make it yours.', 'Chạy ổn rồi thì độ theo kiểu của bạn.'),
+('<h3>Stream your PC games</h3><p>Install', '<h3>Stream game PC</h3><p>Cài'),
+('on your PC and Moonlight on a second card with Raspberry Pi OS. Play your PC library from the sofa.',
+ 'trên PC và Moonlight trên một thẻ thứ hai chạy Raspberry Pi OS. Ngồi sofa chơi cả thư viện game PC.'),
+('<h3>Arcade stick</h3><p>Wire real arcade buttons and a joystick to a USB encoder board. Batocera sees it as a controller. Great for fighting games.</p>',
+ '<h3>Cần điều khiển arcade</h3><p>Nối nút bấm và cần gạt arcade thật vào bo mạch USB encoder. Batocera nhận nó như một tay cầm. Đánh game đối kháng cực đã.</p>'),
+('<h3>Your own game on the menu</h3><p>Write a Pygame game, then add it to the', '<h3>Game của bạn trên menu</h3><p>Viết một game Pygame, rồi thêm vào thư mục'),
+('folder so it shows up next to the classics.', 'để nó hiện cạnh các game kinh điển.'),
+('<h3>Retro achievements</h3><p>Sign up at', '<h3>Thành tích retro</h3><p>Đăng ký tại'),
+('and link it in Batocera. Classic games get Xbox-style trophies.', 'rồi liên kết trong Batocera. Game cổ điển sẽ có cúp kiểu Xbox.'),
+('<h3>Glow-up case</h3><p>3D-print a mini console case, or add an LED strip that lights up when you play.</p>',
+ '<h3>Độ vỏ phát sáng</h3><p>In 3D một vỏ console mini, hoặc gắn dải LED sáng lên khi bạn chơi.</p>'),
+('<h3>Four-player party</h3><p>Pair four controllers and run a tournament of Bomberman-style homebrew games.</p>',
+ '<h3>Tiệc bốn người</h3><p>Ghép bốn tay cầm và tổ chức giải đấu game homebrew kiểu Bomberman.</p>'),
+('<h2>Stuck?</h2>', '<h2>Bị kẹt?</h2>'),
+('<th>Problem</th><th>Fix</th>', '<th>Lỗi</th><th>Cách sửa</th>'),
+('<td>Black screen</td><td>Use HDMI 0 (next to power) and pick the right TV input.</td>',
+ '<td>Màn hình đen</td><td>Dùng HDMI 0 (sát cổng nguồn) và chọn đúng nguồn vào trên TV.</td>'),
+('<td>Lightning bolt icon or random reboots</td><td>Power supply is too weak. Use the official 27 W one.</td>',
+ '<td>Biểu tượng tia sét hoặc tự khởi động lại</td><td>Nguồn quá yếu. Dùng nguồn 27 W chính hãng.</td>'),
+('<td>Controller not found</td><td>Hold its pairing button until the light flashes fast, then pair again.</td>',
+ '<td>Không thấy tay cầm</td><td>Giữ nút ghép đôi tới khi đèn nháy nhanh, rồi ghép lại.</td>'),
+("<td>Games don't show up</td><td>Check the system folder name, then Update gamelists.</td>",
+ '<td>Không thấy game</td><td>Kiểm tra tên thư mục hệ máy, rồi Update gamelists.</td>'),
+("not found</td><td>Use the Pi's IP address instead (Main menu → Network settings).</td>",
+ 'không tìm thấy</td><td>Dùng địa chỉ IP của Pi thay thế (Menu chính → Network settings).</td>'),
+('<h3 style="color:var(--ink)">More help</h3>', '<h3 style="color:var(--ink)">Thêm trợ giúp</h3>'),
+('>Batocera wiki</a>: every menu and system explained', '>Wiki Batocera</a>: giải thích mọi menu và hệ máy'),
+('>Adding games</a> and which folder each system uses', '>Thêm game</a> và thư mục của từng hệ máy'),
+('>More Pi Quest projects</a>', '>Thêm dự án Pi Quest</a>'),
+('"Console build"', '"Lắp console"'),
+('"Achievement unlocked"', '"Mở khoá thành tích"'),
+('"Console builder: built a TV console"', '"Thợ lắp console: đã lắp máy chơi game TV"'),
+]
+
+
+def translate(src_name, out_name, pairs):
+    src = (ROOT / src_name).read_text(encoding="utf-8")
+    missing = [en for en, _ in pairs if en not in src]
+    if missing:
+        sys.exit(f"Not found in {src_name} (update the translation):\n  " + "\n  ".join(missing))
+    out = src
+    for en, vi in sorted(pairs, key=lambda p: -len(p[0])):
+        out = out.replace(en, vi)
+    (ROOT / out_name).write_text(out, encoding="utf-8")
+    print(f"{out_name} written: {len(pairs)} strings translated")
 
 
 def build():
@@ -440,6 +570,7 @@ def build():
         out = out.replace(en, vi)
     (ROOT / "vi.html").write_text(out, encoding="utf-8")
     print(f"vi.html written: {len(PAIRS)} strings translated")
+    translate("console.html", "console-vi.html", CONSOLE_PAIRS)
 
 
 if __name__ == "__main__":

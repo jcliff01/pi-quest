@@ -103,6 +103,8 @@ button{font:inherit;color:inherit}
 .proj p{margin:0;font-size:16px}
 .proj .need{color:var(--mut);font-size:15px}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.proj .go{font:700 16px var(--disp);color:var(--pink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.proj .go:hover{text-decoration:underline}
 .tags span{font:600 12px var(--disp);border:1px solid var(--gold2);color:var(--gold);padding:1px 8px;border-radius:10px}
 /* gpio sim */
 .sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
@@ -378,7 +380,7 @@ function fxTick(){fctx.clearRect(0,0,fx.width,fx.height);bits=bits.filter((b)=>b
 
 /* ---------- XP + achievements ---------- */
 const LEVELS=[[0,"Noob"],[100,"Tinkerer"],[250,"Maker"],[450,"Hacker"],[700,"Pi Master"]];
-const BADGES={explorer:"Explorer: found every part",historian:"Historian: read the timeline",coder:"Coder: ran every program",fast:"Fast hands: reaction under 300 ms",terminal:"Terminal pro: 10 commands",builder:"Ready to boot: all setup steps",picked:"Found your first project",slayer:"Bug slayer: beat the boss",snake:"Snake charmer: score 8 in Snake",cheat:"Cheat code: found the secret",master:"Pi Master"};
+const BADGES={explorer:"Explorer: found every part",historian:"Historian: read the timeline",coder:"Coder: ran every program",fast:"Fast hands: reaction under 300 ms",terminal:"Terminal pro: 10 commands",builder:"Ready to boot: all setup steps",picked:"Found your first project",slayer:"Bug slayer: beat the boss",snake:"Snake charmer: score 8 in Snake",console:"Console builder: built a TV console",cheat:"Cheat code: found the secret",master:"Pi Master"};
 const S=store.get("state",{xp:0,got:{},badges:{}});
 const save=()=>store.set("state",S);
 function toast(t,sub){const d=document.createElement("div");d.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"");const box=$("#toast");box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),2200)}
@@ -467,7 +469,7 @@ $("#model-list").innerHTML=MODELS.map((m)=>`<div class="model">${m.svg}<h3>${esc
 
 /* ---------- Projects ---------- */
 const PROJ=[
- {t:"Retro game console",tags:["Gaming"],lvl:2,time:"An afternoon",d:"Turn the Pi into a console that plays classic games with a USB or Bluetooth controller, using Batocera or RetroPie.",need:"Pi, controller, TV. Play free homebrew and games you own."},
+ {t:"TV game and movie console",tags:["Gaming"],lvl:2,time:"An afternoon",d:"Plug the Pi into your TV for retro games with a real controller, movies with Kodi, and PC games streamed to the big screen.",need:"Pi, controller, TV. Play free homebrew and games you own.",link:"console.html"},
  {t:"Minecraft server for your friends",tags:["Gaming","Network"],lvl:3,time:"A weekend",d:"Run a Java Edition server 24/7 so your friends can join without your gaming PC being on.",need:"Pi 5 with 4 GB+, Ethernet, a parent's OK for router changes."},
  {t:"Make your own game in Pygame",tags:["Gaming","Python"],lvl:2,time:"Ongoing",d:"Write a platformer or shooter in Python, then wire up real arcade buttons as the controls.",need:"Pi, keyboard, optional arcade buttons."},
  {t:"Handheld console",tags:["Gaming","Hardware"],lvl:4,time:"A few weekends",d:"Build a pocket gaming device: Pi Zero 2 W, small screen, buttons, battery, 3D-printed case.",need:"Zero 2 W, screen kit, soldering iron."},
@@ -482,7 +484,7 @@ const PROJ=[
 ];
 const TAGS=["All","Gaming","Python","Hardware","Network","AI"];let filt="All";
 function renderProj(){$("#filters").innerHTML=TAGS.map((t)=>`<button class="chip" aria-pressed="${t===filt}" data-t="${t}">${t}</button>`).join("");
- $("#proj-list").innerHTML=PROJ.filter((p)=>filt==="All"||p.tags.includes(filt)).map((p)=>`<article class="proj"><div class="row"><span class="stars" aria-label="Difficulty ${p.lvl} of 4">${"★".repeat(p.lvl)}${"☆".repeat(4-p.lvl)}</span><span>${esc(p.time)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="need">You need: ${esc(p.need)}</p><div class="tags">${p.tags.map((t)=>`<span>${t}</span>`).join("")}</div></article>`).join("")}
+ $("#proj-list").innerHTML=PROJ.filter((p)=>filt==="All"||p.tags.includes(filt)).map((p)=>`<article class="proj"><div class="row"><span class="stars" aria-label="Difficulty ${p.lvl} of 4">${"★".repeat(p.lvl)}${"☆".repeat(4-p.lvl)}</span><span>${esc(p.time)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><p class="need">You need: ${esc(p.need)}</p>${p.link?`<a class="go" href="${p.link}">Full build guide →</a>`:""}<div class="tags">${p.tags.map((t)=>`<span>${t}</span>`).join("")}</div></article>`).join("")}
 $("#filters").addEventListener("click",(e)=>{const b=e.target.closest("[data-t]");if(!b)return;filt=b.dataset.t;renderProj();xp("filter-"+filt,5,"Browsing projects")});
 renderProj();
 
