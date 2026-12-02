@@ -162,6 +162,12 @@ footer ul{margin:0;padding-left:18px}
 .gift ul{columns:2;gap:24px;padding-left:18px;margin:10px 0 18px}
 .sound{background:transparent;border:1px solid var(--gold2);color:var(--mut);border-radius:6px;font:600 14px var(--disp);min-height:36px;padding:0 10px;cursor:pointer;white-space:nowrap}
 .sound[aria-pressed=false]{opacity:.6}
+.reset{background:transparent;border:1px solid var(--pink);color:var(--pink);border-radius:6px;font:600 14px var(--disp);min-height:36px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.reset:hover{background:var(--pink);color:#1a0610}
+#reset-dlg{background:var(--g1);color:var(--ink);border:3px solid var(--pink);border-radius:20px;max-width:460px;padding:clamp(20px,4vw,32px)}
+#reset-dlg::backdrop{background:rgba(5,15,10,.85)}
+#reset-dlg .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+#reset-dlg .btn.ghost{background:transparent;color:var(--ink);border-color:var(--mut)}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:45;width:100%;height:100%}
 .arcade{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:start}
 .hat{background:#0a1f14;border:3px solid var(--gold2);border-radius:18px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
@@ -190,6 +196,7 @@ body.crt h2{font:400 clamp(18px,2.8vw,28px)/1.35 "Press Start 2P",var(--disp)}
   <div class="xpbar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="100"><i id="xp-fill"></i></div>
   <span class="xpn" id="xp-n">0 XP</span>
   <button class="sound" id="snd" aria-pressed="true" aria-label="Sound effects">Sound on</button>
+  <button class="reset" id="reset">Reset</button>
   <a href="vi.html" class="lang" lang="vi" hreflang="vi">Tiếng Việt</a>
   <nav aria-label="Sections"><a href="#board">The board</a><a href="#history">History</a><a href="#models">Models</a><a href="#projects">Projects</a><a href="#python">Python lab</a><a href="#arcade">Arcade</a><a href="#terminal">Terminal</a><a href="#setup">Setup</a><a href="#boss">Boss fight</a></nav>
  </div>
@@ -346,6 +353,11 @@ sense.show_message(<span class="s">"GAME OVER"</span>, text_colour=RED)</pre>
 </div></footer>
 
 <div class="toast" id="toast" aria-live="polite"></div>
+<dialog id="reset-dlg" aria-labelledby="reset-t">
+ <h2 id="reset-t">Reset Pi Quest?</h2>
+ <p>Are you sure you want to reset this? All XP, badges, high scores and progress will be wiped.</p>
+ <div class="row"><button class="btn" id="reset-yes">Yes, reset</button><button class="btn ghost" id="reset-no">Cancel</button></div>
+</dialog>
 <div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="gift-t"><div class="box">
  <h2 id="gift-t">Secret level unlocked</h2>
  <p style="font-size:19px">This isn't just a website. <b>A real Raspberry Pi starter kit is yours.</b> Everything on this page, you can now do for real.</p>
@@ -715,6 +727,11 @@ document.querySelector(".hud a.lang").addEventListener("click",(e)=>{e.preventDe
 const gift=()=>{if(location.hash==="#gift"){$("#gift").classList.add("on");burst(160);$("#gift-close").focus()}};
 $("#gift-close").addEventListener("click",()=>{$("#gift").classList.remove("on");history.replaceState(null,"",location.pathname);xp("gift",50,"Secret level")});
 addEventListener("hashchange",gift);gift();
+/* ---------- Reset: wipe all saved progress (keeps the sound setting) ---------- */
+const rdlg=$("#reset-dlg");
+$("#reset").addEventListener("click",()=>{rdlg.showModal();$("#reset-no").focus()});
+$("#reset-no").addEventListener("click",()=>rdlg.close());
+$("#reset-yes").addEventListener("click",()=>{try{Object.keys(localStorage).filter(k=>k.startsWith("piq.")&&k!=="piq.muted").forEach(k=>localStorage.removeItem(k))}catch{}location.href=location.pathname});
 
 drawBoard();hud();
 if(!S.got.welcome)setTimeout(()=>{xp("welcome",5,"Welcome, player one")},800);

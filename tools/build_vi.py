@@ -401,6 +401,12 @@ PAIRS = [
 # arcade, sound, cheat code
 ('aria-label="Sound effects">Sound on<', 'aria-label="Hiệu ứng âm thanh">Âm thanh: bật<'),
 ('muted?"Sound off":"Sound on"', 'muted?"Âm thanh: tắt":"Âm thanh: bật"'),
+('<button class="reset" id="reset">Reset</button>', '<button class="reset" id="reset">Chơi lại từ đầu</button>'),
+('<h2 id="reset-t">Reset Pi Quest?</h2>', '<h2 id="reset-t">Chơi lại Pi Quest từ đầu?</h2>'),
+('Are you sure you want to reset this? All XP, badges, high scores and progress will be wiped.',
+ 'Bạn có chắc muốn chơi lại từ đầu không? Toàn bộ XP, huy hiệu, điểm cao và tiến độ sẽ bị xoá.'),
+('>Yes, reset<', '>Có, xoá hết<'),
+('>Cancel<', '>Huỷ<'),
 ('Arcade: Snake on a Sense HAT', 'Arcade: Rắn săn mồi trên Sense HAT'),
 ("The Sense HAT is an add-on board with an 8×8 grid of colour LEDs and a joystick. It was built for the Astro Pi project, so the same board flies on the Space Station. Here's Snake on it.",
  'Sense HAT là bo mở rộng có lưới 8×8 đèn LED màu và một cần điều khiển. Nó được làm cho dự án Astro Pi, nên chính loại bo này đang bay trên Trạm Vũ trụ. Đây là game Rắn săn mồi chạy trên nó.'),
