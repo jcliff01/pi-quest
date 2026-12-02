@@ -9,11 +9,12 @@ Open `index.html` (English) or `vi.html` (Tiếng Việt) in a browser. No insta
 - **Models** – Pi 5, Zero 2 W, Pico 2, Pi 500
 - **Projects** – 12 ideas, filterable by Gaming, Python, Hardware, Network, AI
 - **Python lab** – run gpiozero programs on a simulated breadboard (includes a reaction-time game)
+- **Arcade** – Snake on an 8×8 Sense HAT-style LED grid, with the real Python version beside it
 - **Terminal** – a pretend Pi shell to practise Linux commands
 - **Setup** – first boot, step by step
 - **Project picker** and **Boss fight** trivia
 
-XP and achievements are saved in the browser only.
+XP, achievements and the Snake high score are saved in the browser only. 8-bit sound effects (with a mute button), confetti, and a few hidden extras for whoever goes looking.
 
 To host it: Settings → Pages → Deploy from a branch → `main` / root.
 

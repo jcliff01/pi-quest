@@ -6,7 +6,7 @@
 <title>Pi Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Be+Vietnam+Pro:wght@400;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Be+Vietnam+Pro:wght@400;700&family=JetBrains+Mono:wght@500;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
 /* VOICE playful, for a 15-year-old gamer who already knows Python: a game, not a lecture
    IDEA the page is the Pi's own circuit board: a quest with XP and achievements across a green PCB
@@ -158,7 +158,25 @@ footer ul{margin:0;padding-left:18px}
 .gift.on{display:grid}
 .gift .box{background:var(--g1);border:3px solid var(--gold);border-radius:20px;max-width:620px;padding:clamp(20px,4vw,36px);text-align:left}
 .gift ul{columns:2;gap:24px;padding-left:18px;margin:10px 0 18px}
-@media(max-width:900px){.boardwrap,.sim{grid-template-columns:minmax(0,1fr)}.info{min-height:0}}
+.sound{background:transparent;border:1px solid var(--gold2);color:var(--mut);border-radius:6px;font:600 14px var(--disp);min-height:36px;padding:0 10px;cursor:pointer;white-space:nowrap}
+.sound[aria-pressed=false]{opacity:.6}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:45;width:100%;height:100%}
+.arcade{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:28px;align-items:start}
+.hat{background:#0a1f14;border:3px solid var(--gold2);border-radius:18px;padding:18px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.matrix{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;aspect-ratio:1;background:#050a07;border-radius:10px;padding:10px;touch-action:none;user-select:none}
+.matrix i{border-radius:50%;background:#1b2420;box-shadow:inset 0 0 0 2px #0e1512;transition:background .06s}
+.score{display:flex;justify-content:space-between;font:700 18px var(--disp);margin:12px 2px}
+.score b{color:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,60px);grid-template-rows:repeat(2,60px);gap:6px;justify-content:center;margin-top:12px}
+.pad button{border-radius:12px;border:1px solid var(--gold2);background:var(--g1);color:var(--ink);font-size:22px;cursor:pointer;touch-action:manipulation}
+.pad button:active{background:var(--gold);color:var(--g3)}
+.pad .u{grid-column:2}.pad .l{grid-column:1;grid-row:2}.pad .d{grid-column:2;grid-row:2}.pad .r{grid-column:3;grid-row:2}
+#pi text.big{cursor:default}
+body.crt::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:44;background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 2px,transparent 2px 4px)}
+body.crt{text-shadow:0 0 6px rgba(120,255,170,.35)}
+body.crt h1{font:400 clamp(24px,4.6vw,46px)/1.3 "Press Start 2P",var(--disp)}
+body.crt h2{font:400 clamp(18px,2.8vw,28px)/1.35 "Press Start 2P",var(--disp)}
+@media(max-width:900px){.boardwrap,.sim,.arcade{grid-template-columns:minmax(0,1fr)}.info{min-height:0}}
 @media(max-width:600px){body{font-size:16px}.tl li{grid-template-columns:4em minmax(0,1fr);gap:12px}.tl .y{font-size:24px}.term .out{height:300px}.gift ul{columns:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -169,8 +187,9 @@ footer ul{margin:0;padding-left:18px}
   <span class="lvl">Cấp <b id="lvl-n">1</b> · <span id="lvl-name">Gà mờ</span></span>
   <div class="xpbar" role="progressbar" aria-label="XP tới cấp tiếp theo" aria-valuemin="0" aria-valuemax="100"><i id="xp-fill"></i></div>
   <span class="xpn" id="xp-n">0 XP</span>
+  <button class="sound" id="snd" aria-pressed="true" aria-label="Hiệu ứng âm thanh">Âm thanh: bật</button>
   <a href="index.html" class="lang" lang="en" hreflang="en">English</a>
-  <nav aria-label="Các phần"><a href="#board">Bo mạch</a><a href="#history">Lịch sử</a><a href="#models">Các mẫu</a><a href="#projects">Dự án</a><a href="#python">Lab Python</a><a href="#terminal">Terminal</a><a href="#setup">Cài đặt</a><a href="#boss">Đánh boss</a></nav>
+  <nav aria-label="Các phần"><a href="#board">Bo mạch</a><a href="#history">Lịch sử</a><a href="#models">Các mẫu</a><a href="#projects">Dự án</a><a href="#python">Lab Python</a><a href="#arcade">Arcade</a><a href="#terminal">Terminal</a><a href="#setup">Cài đặt</a><a href="#boss">Đánh boss</a></nav>
  </div>
 </header>
 
@@ -239,6 +258,42 @@ footer ul{margin:0;padding-left:18px}
  <p style="margin-top:16px;color:var(--mut)">Nối dây thật: chân dài của LED → chân GPIO, chân ngắn → điện trở 330 Ω → GND. Nút bấm: một bên nối GPIO 2, bên kia nối GND.</p>
 </div></section>
 
+<section class="band c" id="arcade"><div class="wrap">
+ <h2>Arcade: Rắn săn mồi trên Sense HAT</h2>
+ <p class="lede">Sense HAT là bo mở rộng có lưới 8×8 đèn LED màu và một cần điều khiển. Nó được làm cho dự án Astro Pi, nên chính loại bo này đang bay trên Trạm Vũ trụ. Đây là game Rắn săn mồi chạy trên nó.</p>
+ <div class="arcade">
+  <div class="hat">
+   <div class="matrix" id="matrix" role="img" aria-label="Lưới LED 8×8 hiển thị game Rắn săn mồi"></div>
+   <div class="score"><span>Điểm <b id="sc">0</b></span><span>Kỷ lục <b id="best">0</b></span></div>
+   <button class="btn" id="snake-go" style="width:100%">Bắt đầu chơi</button>
+   <div class="pad" role="group" aria-label="Cần điều khiển"><button class="u" data-d="0,-1" aria-label="Lên">▲</button><button class="l" data-d="-1,0" aria-label="Trái">◀</button><button class="d" data-d="0,1" aria-label="Xuống">▼</button><button class="r" data-d="1,0" aria-label="Phải">▶</button></div>
+  </div>
+  <div>
+   <h3>Cách chơi</h3>
+   <p>Phím mũi tên hoặc WASD, vuốt trên lưới, hoặc bấm các nút cần điều khiển. Ăn chấm đỏ, đừng tự cắn vào mình. Rắn càng dài càng chạy nhanh.</p>
+   <h3 style="margin-top:18px">Cũng game đó, viết bằng Python thật</h3>
+   <pre class="code"><span class="k">from</span> sense_hat <span class="k">import</span> SenseHat
+<span class="k">from</span> random <span class="k">import</span> randint
+
+sense = SenseHat()
+GREEN, RED = (<span class="n">0</span>, <span class="n">255</span>, <span class="n">0</span>), (<span class="n">255</span>, <span class="n">0</span>, <span class="n">0</span>)
+snake = [(<span class="n">3</span>, <span class="n">4</span>), (<span class="n">2</span>, <span class="n">4</span>)]
+apple = (randint(<span class="n">0</span>, <span class="n">7</span>), randint(<span class="n">0</span>, <span class="n">7</span>))
+
+<span class="k">def</span> draw():
+    sense.clear()
+    <span class="k">for</span> x, y <span class="k">in</span> snake:
+        sense.set_pixel(x, y, GREEN)
+    sense.set_pixel(apple[<span class="n">0</span>], apple[<span class="n">1</span>], RED)
+
+<span class="k">for</span> event <span class="k">in</span> sense.stick.get_events():  <span class="c"># cần điều khiển</span>
+    <span class="k">print</span>(event.direction)               <span class="c"># "up", "left", ...</span>
+
+sense.show_message(<span class="s">"GAME OVER"</span>, text_colour=RED)</pre>
+  </div>
+ </div>
+</div></section>
+
 <section class="band a" id="terminal"><div class="wrap">
  <h2>Làm chủ terminal</h2>
  <p class="lede">Pi chạy Linux, và dân chuyên điều khiển nó bằng cách gõ lệnh. Thử một lệnh, hoặc gõ <code>help</code>. Đây là Pi giả lập nên chẳng có gì hỏng được đâu.</p>
@@ -303,16 +358,34 @@ const esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>({"&":"&amp;","<":"&lt;",">":"&
 const store={get(k,d){try{const v=localStorage.getItem("piq."+k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem("piq."+k,JSON.stringify(v))}catch{}}};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* ---------- 8-bit sound (Web Audio, made in code) ---------- */
+let AC=null,muted=store.get("muted",false),gestured=false;
+addEventListener("pointerdown",()=>{gestured=true},{once:true});addEventListener("keydown",()=>{gestured=true},{once:true});
+const TUNES={xp:[[880,.05]],level:[[523,.09],[659,.09],[784,.09],[1047,.2]],badge:[[784,.08],[988,.08],[1319,.22]],hit:[[330,.06],[165,.12]],hurt:[[150,.2]],eat:[[660,.04],[990,.06]],die:[[392,.12],[262,.12],[131,.32]],start:[[440,.06],[660,.08]],cheat:[[262,.06],[330,.06],[392,.06],[523,.06],[659,.06],[784,.26]]};
+function sfx(kind){if(muted||!gestured)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();let t=AC.currentTime;for(const[f,d]of TUNES[kind]||[]){const o=AC.createOscillator(),g=AC.createGain();o.type=kind==="hurt"||kind==="hit"||kind==="die"?"sawtooth":"square";o.frequency.value=f;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02);t+=d*.9}}catch{}}
+const sndLabel=()=>{$("#snd").textContent=muted?"Âm thanh: tắt":"Âm thanh: bật";$("#snd").setAttribute("aria-pressed",String(!muted))};
+$("#snd").addEventListener("click",()=>{muted=!muted;store.set("muted",muted);sndLabel();sfx("start")});sndLabel();
+
+/* ---------- confetti ---------- */
+const fx=document.createElement("canvas");fx.id="fx";fx.setAttribute("aria-hidden","true");document.body.append(fx);
+const fctx=fx.getContext("2d");let bits=[],fxRaf=0;
+function burst(n=80){if(reduced)return;if(!fxRaf){fx.width=innerWidth;fx.height=innerHeight}const W=fx.width,H=fx.height,cols=["#e0b341","#ff3d7f","#47d184","#f2f7f1"];
+ for(let i=0;i<n;i++)bits.push({x:W/2+(Math.random()-.5)*W*.5,y:H*.3,vx:(Math.random()-.5)*13,vy:-Math.random()*13-4,s:6+Math.random()*6,c:cols[i%4],r:Math.random()*6,life:100+Math.random()*50});
+ if(!fxRaf)fxRaf=requestAnimationFrame(fxTick)}
+function fxTick(){fctx.clearRect(0,0,fx.width,fx.height);bits=bits.filter((b)=>b.life-->0&&b.y<fx.height+20);
+ for(const b of bits){b.vy+=.35;b.vx*=.99;b.x+=b.vx;b.y+=b.vy;b.r+=.12;fctx.save();fctx.translate(b.x,b.y);fctx.rotate(b.r);fctx.fillStyle=b.c;fctx.fillRect(-b.s/2,-b.s/2,b.s,b.s*.6);fctx.restore()}
+ fxRaf=bits.length?requestAnimationFrame(fxTick):0}
+
 /* ---------- XP + achievements ---------- */
 const LEVELS=[[0,"Gà mờ"],[100,"Thợ vọc"],[250,"Nhà chế tạo"],[450,"Hacker"],[700,"Bậc thầy Pi"]];
-const BADGES={explorer:"Nhà thám hiểm: tìm thấy mọi bộ phận",historian:"Sử gia: đọc hết dòng thời gian",coder:"Lập trình viên: chạy mọi chương trình",fast:"Tay nhanh: phản xạ dưới 300 ms",terminal:"Cao thủ terminal: 10 lệnh",builder:"Sẵn sàng khởi động: xong mọi bước cài đặt",picked:"Đã tìm được dự án đầu tiên",slayer:"Diệt bọ: hạ boss",master:"Bậc thầy Pi"};
+const BADGES={explorer:"Nhà thám hiểm: tìm thấy mọi bộ phận",historian:"Sử gia: đọc hết dòng thời gian",coder:"Lập trình viên: chạy mọi chương trình",fast:"Tay nhanh: phản xạ dưới 300 ms",terminal:"Cao thủ terminal: 10 lệnh",builder:"Sẵn sàng khởi động: xong mọi bước cài đặt",picked:"Đã tìm được dự án đầu tiên",slayer:"Diệt bọ: hạ boss",snake:"Thuần rắn: đạt 8 điểm Rắn săn mồi",cheat:"Mã cheat: đã tìm ra bí mật",master:"Bậc thầy Pi"};
 const S=store.get("state",{xp:0,got:{},badges:{}});
 const save=()=>store.set("state",S);
 function toast(t,sub){const d=document.createElement("div");d.innerHTML=esc(t)+(sub?`<small>${esc(sub)}</small>`:"");const box=$("#toast");box.append(d);while(box.children.length>2)box.firstChild.remove();setTimeout(()=>d.remove(),2200)}
 function level(xp){let i=0;LEVELS.forEach((l,k)=>{if(xp>=l[0])i=k});return i}
 function hud(){const i=level(S.xp),lo=LEVELS[i][0],hi=LEVELS[i+1]?.[0];$("#lvl-n").textContent=i+1;$("#lvl-name").textContent=LEVELS[i][1];$("#xp-n").textContent=S.xp+" XP";const pc=hi?Math.round((S.xp-lo)/(hi-lo)*100):100;$("#xp-fill").style.width=pc+"%";$(".xpbar").setAttribute("aria-valuenow",pc);renderBadges()}
-function xp(key,n,why){if(S.got[key])return false;S.got[key]=1;const before=level(S.xp);S.xp+=n;save();toast(`+${n} XP`,why);if(level(S.xp)>before){toast(`Lên cấp: ${LEVELS[level(S.xp)][1]}`,"Cố lên");if(level(S.xp)===LEVELS.length-1)badge("master")}hud();return true}
-function badge(k){if(S.badges[k])return;S.badges[k]=1;save();toast("Mở khoá thành tích",BADGES[k]);renderBadges()}
+function xp(key,n,why){if(S.got[key])return false;S.got[key]=1;const before=level(S.xp);S.xp+=n;save();sfx("xp");toast(`+${n} XP`,why);if(level(S.xp)>before){sfx("level");burst(140);toast(`Lên cấp: ${LEVELS[level(S.xp)][1]}`,"Cố lên");if(level(S.xp)===LEVELS.length-1)badge("master")}hud();return true}
+function badge(k){if(S.badges[k])return;S.badges[k]=1;save();sfx("badge");burst(70);toast("Mở khoá thành tích",BADGES[k]);renderBadges()}
 function renderBadges(){$("#badges").innerHTML=Object.entries(BADGES).map(([k,t])=>`<span class="badge${S.badges[k]?" on":""}">${esc(t)}</span>`).join("")}
 
 /* ---------- The board ---------- */
@@ -361,7 +434,9 @@ function foundCount(){return PARTS.filter((p)=>S.got["part-"+p.id]).length}
 function showPart(i){const p=PARTS[i];$("#info").innerHTML=`<span class="tag">${esc(p.tag)}</span><h3>${esc(p.name)}</h3><p>${esc(p.body)}</p><p class="vs"><b>So với máy tính của bạn:</b> ${esc(p.vs)}</p><div class="found-n" id="found-n"></div>`;
  xp("part-"+p.id,10,p.name);document.querySelector(`.hs[data-p="${i}"]`).classList.add("found");
  const n=foundCount();$("#found-n").textContent=`Đã tìm thấy ${n}/${PARTS.length} bộ phận`;if(n===PARTS.length)badge("explorer")}
-$("#pi").addEventListener("click",(e)=>{const h=e.target.closest(".hs");if(h)showPart(+h.dataset.p)});
+let piTaps=0,piTapT=0;
+$("#pi").addEventListener("click",(e)=>{const h=e.target.closest(".hs");if(h)return showPart(+h.dataset.p);
+ if(e.target.matches("text.big")){piTaps=Date.now()-piTapT<1500?piTaps+1:1;piTapT=Date.now();if(piTaps>=5){piTaps=0;cheat()}}});
 $("#pi").addEventListener("keydown",(e)=>{const h=e.target.closest(".hs");if(h&&(e.key==="Enter"||e.key===" ")){e.preventDefault();showPart(+h.dataset.p)}});
 
 /* ---------- History ---------- */
@@ -500,7 +575,7 @@ GPIO22 (15) (16) GPIO23
    3V3 (17) (18) GPIO24
 GPIO10 (19) (20) GND
    ...      ...  (tổng cộng 40 chân)`;
-const files={"projects":"dir","blink.py":"file","notes.txt":"file"};
+const files={"projects":"dir","blink.py":"file","notes.txt":"file","secret.txt":"file"};
 const T={
  help:()=>"Thử: ls, pwd, whoami, hostname, uname -a, pinout, vcgencmd measure_temp, free -h, df -h, python3 --version, python3 blink.py, cat notes.txt, sudo apt update, ip a, cowsay hi, history, clear",
  ls:()=>Object.keys(files).join("   "),
@@ -515,6 +590,7 @@ const T={
  "python3 --version":()=>"Python 3.13.5",
  "python3 blink.py":()=>"(trên Pi thật, đèn LED ở GPIO17 đang nhấp nháy. Thử ở lab Python phía trên.)",
  "cat blink.py":()=>"from gpiozero import LED\nfrom time import sleep\nred = LED(17)\nwhile True:\n    red.toggle(); sleep(0.5)",
+ "cat secret.txt":()=>"Game thủ nào cũng biết mã này: ↑ ↑ ↓ ↓ ← → ← → B A. Không có bàn phím? Chạm vào chữ 'Pi 5' trên bo mạch năm lần.",
  "cat notes.txt":()=>"TODO: server minecraft, máy game retro, robot. đúng thứ tự đó.",
  "sudo apt update":()=>"Hit:1 http://deb.debian.org/debian trixie InRelease\nHit:2 http://archive.raspberrypi.com/debian trixie InRelease\nReading package lists... Done\nAll packages are up to date.",
  "ip a":()=>"2: eth0: <BROADCAST,MULTICAST,UP>\n    inet 192.168.1.42/24  ← địa chỉ của Pi trong mạng nhà bạn",
@@ -592,16 +668,49 @@ function renderFight(msg=""){const el=$("#fight");
  const[q,o]=BQ[F.q[F.i]];el.innerHTML=`<div class="bug" id="bugbox">${bugSvg}<p style="color:var(--mut);margin:0">Mỗi câu đúng gây 25 sát thương. Sai thì bạn mất máu.</p></div>${bars()}<p class="qtext">${esc(q)}</p><div class="opts">${o.map((t,k)=>`<button class="opt" data-k="${k}">${esc(t)}</button>`).join("")}</div><p class="res" aria-live="polite">${msg}</p>`}
 $("#fight").addEventListener("click",(e)=>{if(e.target.id==="again")return newFight();const b=e.target.closest("[data-k]");if(!b||F.locked)return;F.locked=true;const[,o,a]=BQ[F.q[F.i]];const ok=+b.dataset.k===a;
  document.querySelectorAll("#fight .opt").forEach((x)=>{if(+x.dataset.k===a)x.classList.add("right");else if(x===b)x.classList.add("wrong")});
- if(ok){F.boss=Math.max(0,F.boss-25);$("#bugbox")?.classList.add("hit");xp("boss-q"+F.q[F.i],10,"Chính xác")}else F.you=Math.max(0,F.you-34);
+ if(ok){F.boss=Math.max(0,F.boss-25);sfx("hit");$("#bugbox")?.classList.add("hit");xp("boss-q"+F.q[F.i],10,"Chính xác")}else{F.you=Math.max(0,F.you-34);sfx("hurt")}
  $("#fight .res").textContent=ok?"Chí mạng!":`Ối. Đáp án: ${o[a]}`;
  setTimeout(()=>{F.i++;F.locked=false;renderFight()},reduced?400:1100)});
 newFight();
+
+/* ---------- Arcade: Snake on an 8x8 LED grid ---------- */
+const M=$("#matrix");M.innerHTML=Array.from({length:64},()=>"<i></i>").join("");const cells=[...M.children];
+const IDLE=["........",".######.","..#..#..","..#..#..","..#..#..","..#..#..",".#...#..","........"];
+let sn=null,best=store.get("snakeBest",0);$("#best").textContent=best;
+function paint(){const col=Array(64).fill("");
+ if(sn){col[sn.apple[1]*8+sn.apple[0]]="#ff2a2a";sn.body.forEach(([x,y],i)=>{col[y*8+x]=i===0?"#9dffb6":"#1fbf4f"})}
+ else IDLE.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch==="#")col[y*8+x]="#e0b341"}));
+ cells.forEach((c,i)=>{c.style.background=col[i];c.style.boxShadow=col[i]?`0 0 12px ${col[i]}`:""})}
+function freeCell(){const free=[];for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(!sn.body.some((b)=>b[0]===x&&b[1]===y))free.push([x,y]);return free[Math.floor(Math.random()*free.length)]}
+function snakeStart(){clearTimeout(sn?.t);sn={body:[[3,4],[2,4],[1,4]],dir:[1,0],next:[1,0],score:0,alive:true};sn.apple=freeCell();
+ $("#sc").textContent=0;$("#snake-go").textContent="Chơi lại";sfx("start");xp("snake-play",20,"Đã chơi Rắn săn mồi");paint();sn.t=setTimeout(snakeStep,350)}
+function snakeEnd(won){sn.alive=false;if(sn.score>best){best=sn.score;store.set("snakeBest",best);$("#best").textContent=best}$("#snake-go").textContent="Chơi ván mới";
+ if(won){burst(160);sfx("level");return}sfx("die");let n=0;const f=()=>{cells.forEach((c)=>{c.style.background=n%2?"":"#ff2a2a";c.style.boxShadow=""});if(++n<6)setTimeout(f,110);else paint()};f()}
+function snakeStep(){const s=sn;if(!s?.alive)return;s.dir=s.next;const h=[(s.body[0][0]+s.dir[0]+8)%8,(s.body[0][1]+s.dir[1]+8)%8];
+ const grow=h[0]===s.apple[0]&&h[1]===s.apple[1];const rest=grow?s.body:s.body.slice(0,-1);
+ if(rest.some((b)=>b[0]===h[0]&&b[1]===h[1]))return snakeEnd(false);
+ s.body.unshift(h);if(!grow)s.body.pop();else{s.score++;$("#sc").textContent=s.score;sfx("eat");if(s.score>=8)badge("snake");if(s.body.length>=64)return snakeEnd(true);s.apple=freeCell()}
+ paint();s.t=setTimeout(snakeStep,Math.max(110,330-s.score*16))}
+function turn(dx,dy){if(!sn?.alive)return;if(dx===-sn.dir[0]&&dy===-sn.dir[1])return;sn.next=[dx,dy]}
+const KEYDIR={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+addEventListener("keydown",(e)=>{if(!sn?.alive||e.target.matches("input"))return;const d=KEYDIR[e.key.length===1?e.key.toLowerCase():e.key];if(d){e.preventDefault();turn(...d)}});
+$("#snake-go").addEventListener("click",snakeStart);
+$(".pad").addEventListener("pointerdown",(e)=>{const b=e.target.closest("[data-d]");if(b){e.preventDefault();turn(...b.dataset.d.split(",").map(Number))}});
+let sw0=null;M.addEventListener("pointerdown",(e)=>{sw0=[e.clientX,e.clientY]});
+M.addEventListener("pointerup",(e)=>{if(!sw0)return;const dx=e.clientX-sw0[0],dy=e.clientY-sw0[1];sw0=null;if(Math.max(Math.abs(dx),Math.abs(dy))<20)return;if(Math.abs(dx)>Math.abs(dy))turn(Math.sign(dx),0);else turn(0,Math.sign(dy))});
+paint();
+
+/* ---------- Cheat code: up up down down left right left right B A ---------- */
+const KON=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let kpos=0;
+addEventListener("keydown",(e)=>{if(sn?.alive)return;const k=e.key.length===1?e.key.toLowerCase():e.key;kpos=k===KON[kpos]?kpos+1:(k===KON[0]?1:0);if(kpos===KON.length){kpos=0;cheat()}});
+function cheat(){const on=document.body.classList.toggle("crt");store.set("crt",on);sfx("cheat");if(on){burst(120);toast("Kích hoạt cheat: chế độ retro","Nhập lại mã để tắt")}xp("cheat",50,"Mã cheat bí mật");badge("cheat")}
+if(store.get("crt",false))document.body.classList.add("crt");
 
 /* language switch keeps the #section or #gift you are on */
 document.querySelector(".hud a.lang").addEventListener("click",(e)=>{e.preventDefault();location.href=e.currentTarget.getAttribute("href")+location.hash});
 
 /* ---------- Gift reveal: open the page with #gift ---------- */
-const gift=()=>{if(location.hash==="#gift"){$("#gift").classList.add("on");$("#gift-close").focus()}};
+const gift=()=>{if(location.hash==="#gift"){$("#gift").classList.add("on");burst(160);$("#gift-close").focus()}};
 $("#gift-close").addEventListener("click",()=>{$("#gift").classList.remove("on");history.replaceState(null,"",location.pathname);xp("gift",50,"Màn bí mật")});
 addEventListener("hashchange",gift);gift();
 
