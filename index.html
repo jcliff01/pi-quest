@@ -48,6 +48,7 @@ button{font:inherit;color:inherit}
 .hud nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 100%}
 .hud nav a{flex:none;color:var(--mut);text-decoration:none;font:600 15px var(--disp);padding:8px 10px;white-space:nowrap;border-radius:6px;min-height:40px;display:inline-flex;align-items:center}
 .hud nav a:hover{color:var(--ink);background:var(--g1)}
+.hud a.lang{color:var(--gold);border:1px solid var(--gold2);border-radius:6px;font:600 14px var(--disp);text-decoration:none;padding:0 10px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
 @media(min-width:1000px){.hud nav{flex:0 1 auto;order:3}}
 .toast{position:fixed;right:16px;bottom:16px;z-index:40;display:grid;gap:8px;max-width:min(360px,calc(100vw - 32px))}
 .toast div{background:var(--chip);border:2px solid var(--gold);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:pop .3s ease-out}
@@ -57,7 +58,7 @@ button{font:inherit;color:inherit}
 .hero{background:var(--g1);padding-bottom:28px}
 .hero .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:18px}
 .hero .top p{color:var(--mut);font-size:19px;margin:10px 0 0;max-width:46ch}
-.hint{font:600 15px var(--disp);color:var(--gold);white-space:nowrap}
+.hint{font:600 15px var(--disp);color:var(--gold)}
 .boardwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:24px;align-items:start}
 .board{width:100%;height:auto;display:block;overflow:visible}
 #pi text,#bb text{font-family:"JetBrains Mono",ui-monospace,monospace}
@@ -168,6 +169,7 @@ footer ul{margin:0;padding-left:18px}
   <span class="lvl">Level <b id="lvl-n">1</b> · <span id="lvl-name">Noob</span></span>
   <div class="xpbar" role="progressbar" aria-label="XP to next level" aria-valuemin="0" aria-valuemax="100"><i id="xp-fill"></i></div>
   <span class="xpn" id="xp-n">0 XP</span>
+  <a href="vi.html" class="lang" lang="vi" hreflang="vi">Tiếng Việt</a>
   <nav aria-label="Sections"><a href="#board">The board</a><a href="#history">History</a><a href="#models">Models</a><a href="#projects">Projects</a><a href="#python">Python lab</a><a href="#terminal">Terminal</a><a href="#setup">Setup</a><a href="#boss">Boss fight</a></nav>
  </div>
 </header>
@@ -321,7 +323,7 @@ const PARTS=[
  {id:"usb",name:"USB ports",tag:"Plug stuff in",x:690,y:40,w:200,h:300,body:"Two blue USB 3.0 ports (fast) and two black USB 2.0 ports. Keyboard, mouse, game controller, webcam, USB drive.",vs:"Same ports as your PC. Yes, your Xbox or PlayStation controller works."},
  {id:"eth",name:"Ethernet port",tag:"Wired internet",x:690,y:370,w:200,h:160,body:"Gigabit wired networking. More stable than Wi-Fi for servers and online play.",vs:"Plug it into the router for a lag-free Minecraft server."},
  {id:"hdmi",name:"Two micro-HDMI ports",tag:"Screens",x:300,y:520,w:220,h:62,body:"Run two 4K monitors at once. They are micro-HDMI, so you need a micro-HDMI to HDMI cable (kits include one).",vs:"Dual-monitor setup on a computer that fits in your pocket."},
- {id:"power",name:"USB-C power",tag:"Power in",x:110,y:520,w:110,h:62,body:"Powered over USB-C, like a phone. The Pi 5 wants the official 27 W supply to run at full speed with USB devices plugged in.",vs:"There's no power switch on a PC-style tower: the whole computer runs off a phone-style plug."},
+ {id:"power",name:"USB-C power",tag:"Power in",x:110,y:520,w:110,h:62,body:"Powered over USB-C, like a phone. The Pi 5 wants the official 27 W supply to run at full speed with USB devices plugged in.",vs:"No big PC power supply: the whole computer runs off a phone-style plug."},
  {id:"sd",name:"microSD card slot",tag:"Storage",x:-36,y:250,w:70,h:130,body:"On the underside. The microSD card is the Pi's hard drive: the operating system, your files, your code. Swap cards to swap whole setups in seconds.",vs:"Think of each card as a save file for the entire computer."},
  {id:"wifi",name:"Wi-Fi + Bluetooth",tag:"Wireless",x:70,y:110,w:110,h:80,body:"Dual-band Wi-Fi and Bluetooth 5. Connect wireless controllers, speakers and headphones, and get online without cables.",vs:"Same as your laptop, built in."},
  {id:"cam",name:"Camera / display connectors",tag:"Eyes",x:550,y:430,w:120,h:70,body:"Two thin ribbon-cable sockets. Plug in a Camera Module for photos, video and AI vision, or an official touchscreen.",vs:"Your PC needs a USB webcam. The Pi has a direct high-speed camera connection."},
@@ -594,6 +596,9 @@ $("#fight").addEventListener("click",(e)=>{if(e.target.id==="again")return newFi
  $("#fight .res").textContent=ok?"Critical hit!":`Ouch. Answer: ${o[a]}`;
  setTimeout(()=>{F.i++;F.locked=false;renderFight()},reduced?400:1100)});
 newFight();
+
+/* language switch keeps the #section or #gift you are on */
+document.querySelector(".hud a.lang").addEventListener("click",(e)=>{e.preventDefault();location.href=e.currentTarget.getAttribute("href")+location.hash});
 
 /* ---------- Gift reveal: open the page with #gift ---------- */
 const gift=()=>{if(location.hash==="#gift"){$("#gift").classList.add("on");$("#gift-close").focus()}};
